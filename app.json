@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Hackaton",
-    "slug": "Hackaton",
+    "name": "Ecotrueque",
+    "slug": "ecotrueque",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,20 +10,49 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#00C853"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ecotrueque.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Ecotrueque necesita tu ubicación para marcar dónde están los materiales disponibles.",
+        "NSCameraUsageDescription": "Ecotrueque necesita acceso a tu cámara para fotografiar los materiales.",
+        "NSPhotoLibraryUsageDescription": "Ecotrueque necesita acceso a tu galería para seleccionar fotos de materiales."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#00C853"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.ecotrueque.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Ecotrueque necesita tu ubicación para marcar materiales en el mapa."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Ecotrueque accede a tu galería para fotos de materiales.",
+          "cameraPermission": "Ecotrueque usa la cámara para fotografiar materiales."
+        }
+      ]
+    ]
   }
 }
